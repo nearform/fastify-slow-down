@@ -16,15 +16,15 @@ test('should work as a normal API', async t => {
 
   const response = await internalFetch(port, '/')
 
-  t.assert.equal(await response.text(), 'Hello from fastify-slow-down!')
-  t.assert.equal(response.status, 200)
-  t.assert.equal(
+  t.assert.strictEqual(await response.text(), 'Hello from fastify-slow-down!')
+  t.assert.strictEqual(response.status, 200)
+  t.assert.strictEqual(
     response.headers.get([HEADERS.remaining]),
     (DEFAULT_OPTIONS.delayAfter - 1).toString()
   )
-  t.assert.equal(
+  t.assert.strictEqual(
     response.headers.get([HEADERS.limit]),
     DEFAULT_OPTIONS.delayAfter.toString()
   )
-  t.assert.equal(response.headers.get([HEADERS.delay]), null)
+  t.assert.strictEqual(response.headers.get([HEADERS.delay]), null)
 })

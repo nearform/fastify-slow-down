@@ -23,14 +23,17 @@ describe('should delay the API', () => {
     const delayMs = convertToMs(DEFAULT_OPTIONS.delay)
 
     let response = await internalFetch(port, '/')
-    t.assert.equal(await response.text(), 'Hello from fastify-slow-down!')
-    t.assert.equal(response.status, 200)
-    t.assert.equal(response.headers.get([HEADERS.delay]), delayMs.toString())
+    t.assert.strictEqual(await response.text(), 'Hello from fastify-slow-down!')
+    t.assert.strictEqual(response.status, 200)
+    t.assert.strictEqual(
+      response.headers.get([HEADERS.delay]),
+      delayMs.toString()
+    )
 
     response = await internalFetch(port, '/')
-    t.assert.equal(await response.text(), 'Hello from fastify-slow-down!')
-    t.assert.equal(response.status, 200)
-    t.assert.equal(
+    t.assert.strictEqual(await response.text(), 'Hello from fastify-slow-down!')
+    t.assert.strictEqual(response.status, 200)
+    t.assert.strictEqual(
       response.headers.get([HEADERS.delay]),
       (2 * delayMs).toString()
     )
@@ -53,30 +56,33 @@ describe('should delay the API', () => {
     const delayMs = convertToMs(DEFAULT_OPTIONS.delay)
 
     let response = await internalFetch(port, '/')
-    t.assert.equal(await response.text(), 'Hello from fastify-slow-down!')
-    t.assert.equal(response.status, 200)
-    t.assert.equal(response.headers.get([HEADERS.delay]), delayMs.toString())
+    t.assert.strictEqual(await response.text(), 'Hello from fastify-slow-down!')
+    t.assert.strictEqual(response.status, 200)
+    t.assert.strictEqual(
+      response.headers.get([HEADERS.delay]),
+      delayMs.toString()
+    )
 
     response = await internalFetch(port, '/')
-    t.assert.equal(await response.text(), 'Hello from fastify-slow-down!')
-    t.assert.equal(response.status, 200)
-    t.assert.equal(
+    t.assert.strictEqual(await response.text(), 'Hello from fastify-slow-down!')
+    t.assert.strictEqual(response.status, 200)
+    t.assert.strictEqual(
       response.headers.get([HEADERS.delay]),
       (2 * delayMs).toString()
     )
 
     response = await internalFetch(port, '/')
-    t.assert.equal(await response.text(), 'Hello from fastify-slow-down!')
-    t.assert.equal(response.status, 200)
-    t.assert.equal(
+    t.assert.strictEqual(await response.text(), 'Hello from fastify-slow-down!')
+    t.assert.strictEqual(response.status, 200)
+    t.assert.strictEqual(
       response.headers.get([HEADERS.delay]),
       convertToMs(maxDelay).toString()
     )
 
     response = await internalFetch(port, '/')
-    t.assert.equal(await response.text(), 'Hello from fastify-slow-down!')
-    t.assert.equal(response.status, 200)
-    t.assert.equal(
+    t.assert.strictEqual(await response.text(), 'Hello from fastify-slow-down!')
+    t.assert.strictEqual(response.status, 200)
+    t.assert.strictEqual(
       response.headers.get([HEADERS.delay]),
       convertToMs(maxDelay).toString()
     )
