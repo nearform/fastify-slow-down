@@ -22,7 +22,7 @@ test('should work with provided options', async t => {
   await internalFetch(port, '/')
   const response = await internalFetch(port, '/')
 
-  t.assert.equal(await response.text(), 'Hello from fastify-slow-down!')
-  t.assert.equal(response.status, 200)
-  t.assert.equal(response.headers.get([HEADERS.delay]), '1000')
+  t.assert.strictEqual(await response.text(), 'Hello from fastify-slow-down!')
+  t.assert.strictEqual(response.status, 200)
+  t.assert.strictEqual(response.headers.get([HEADERS.delay]), '1000')
 })

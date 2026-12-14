@@ -35,12 +35,12 @@ test('should reset the delay', async t => {
 
   const response = await internalFetch(port, '/')
 
-  t.assert.equal(await response.text(), APP_RESPONSE_TEXT)
-  t.assert.equal(
+  t.assert.strictEqual(await response.text(), APP_RESPONSE_TEXT)
+  t.assert.strictEqual(
     response.headers.get([HEADERS.remaining]),
     String(DEFAULT_OPTIONS.delayAfter - 1)
   )
-  t.assert.equal(response.headers.get([HEADERS.delay]), null)
+  t.assert.strictEqual(response.headers.get([HEADERS.delay]), null)
 })
 
 test('should reset the delay only for a specific request', async t => {
@@ -59,8 +59,8 @@ test('should reset the delay only for a specific request', async t => {
     method: 'GET'
   })
 
-  t.assert.equal(anotherResponse.body, APP_RESPONSE_TEXT)
-  t.assert.equal(
+  t.assert.strictEqual(anotherResponse.body, APP_RESPONSE_TEXT)
+  t.assert.strictEqual(
     anotherResponse.headers[HEADERS.remaining],
     String(DEFAULT_OPTIONS.delayAfter - 1)
   )
@@ -77,8 +77,8 @@ test('should reset the delay only for a specific request', async t => {
     method: 'GET'
   })
 
-  t.assert.equal(anotherResponse.body, APP_RESPONSE_TEXT)
-  t.assert.equal(
+  t.assert.strictEqual(anotherResponse.body, APP_RESPONSE_TEXT)
+  t.assert.strictEqual(
     anotherResponse.headers[HEADERS.remaining],
     String(DEFAULT_OPTIONS.delayAfter - 2)
   )
@@ -91,12 +91,12 @@ test('should reset the delay only for a specific request', async t => {
   mock.timers.tick(convertToMs(DEFAULT_OPTIONS.timeWindow) / 2)
 
   const response = await internalFetch(port, '/')
-  t.assert.equal(await response.text(), APP_RESPONSE_TEXT)
-  t.assert.equal(
+  t.assert.strictEqual(await response.text(), APP_RESPONSE_TEXT)
+  t.assert.strictEqual(
     response.headers.get([HEADERS.remaining]),
     String(DEFAULT_OPTIONS.delayAfter - 1)
   )
-  t.assert.equal(response.headers.get([HEADERS.delay]), null)
+  t.assert.strictEqual(response.headers.get([HEADERS.delay]), null)
 
   /**
    * We want to wait for another half of the time window and
@@ -108,8 +108,8 @@ test('should reset the delay only for a specific request', async t => {
     path: '/',
     method: 'GET'
   })
-  t.assert.equal(anotherResponse.body, APP_RESPONSE_TEXT)
-  t.assert.equal(
+  t.assert.strictEqual(anotherResponse.body, APP_RESPONSE_TEXT)
+  t.assert.strictEqual(
     anotherResponse.headers[HEADERS.remaining],
     String(DEFAULT_OPTIONS.delayAfter - 1)
   )
