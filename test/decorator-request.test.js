@@ -18,10 +18,10 @@ describe('should contain the slowDown request decorator', async () => {
 
     const responseBody = await (await internalFetch(port, '/')).json()
 
-    t.assert.equal(responseBody.limit, DEFAULT_OPTIONS.delayAfter)
-    t.assert.equal(responseBody.current, 1)
-    t.assert.equal(responseBody.remaining, DEFAULT_OPTIONS.delayAfter - 1)
-    t.assert.equal(responseBody.delay, undefined)
+    t.assert.strictEqual(responseBody.limit, DEFAULT_OPTIONS.delayAfter)
+    t.assert.strictEqual(responseBody.current, 1)
+    t.assert.strictEqual(responseBody.remaining, DEFAULT_OPTIONS.delayAfter - 1)
+    t.assert.strictEqual(responseBody.delay, undefined)
   })
 
   test('with delay property', async t => {
@@ -38,9 +38,9 @@ describe('should contain the slowDown request decorator', async () => {
     )
     const responseBody = await (await internalFetch(port, '/')).json()
 
-    t.assert.equal(responseBody.limit, DEFAULT_OPTIONS.delayAfter)
-    t.assert.equal(responseBody.current, DEFAULT_OPTIONS.delayAfter + 1)
-    t.assert.equal(responseBody.remaining, 0)
-    t.assert.equal(responseBody.delay, convertToMs(DEFAULT_OPTIONS.delay))
+    t.assert.strictEqual(responseBody.limit, DEFAULT_OPTIONS.delayAfter)
+    t.assert.strictEqual(responseBody.current, DEFAULT_OPTIONS.delayAfter + 1)
+    t.assert.strictEqual(responseBody.remaining, 0)
+    t.assert.strictEqual(responseBody.delay, convertToMs(DEFAULT_OPTIONS.delay))
   })
 })

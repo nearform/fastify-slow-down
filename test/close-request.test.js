@@ -23,14 +23,14 @@ test('should get an empty response if the request was cancelled', async t => {
     }
   })
 
-  t.assert.equal(response.body, '')
-  t.assert.equal(
+  t.assert.strictEqual(response.body, '')
+  t.assert.strictEqual(
     response.headers[HEADERS.delay],
     String(convertToMs(DEFAULT_OPTIONS.delay))
   )
-  t.assert.equal(
+  t.assert.strictEqual(
     response.headers[HEADERS.limit],
     String(DEFAULT_OPTIONS.delayAfter)
   )
-  t.assert.equal(response.headers[HEADERS.remaining], String(0))
+  t.assert.strictEqual(response.headers[HEADERS.remaining], String(0))
 })

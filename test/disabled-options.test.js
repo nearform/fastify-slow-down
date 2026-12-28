@@ -22,9 +22,9 @@ describe('should not apply the delay header', () => {
     )
     const response = await internalFetch(port, '/')
 
-    t.assert.equal(await response.text(), 'Hello from fastify-slow-down!')
-    t.assert.equal(response.status, 200)
-    t.assert.equal(response.headers.get([HEADERS.delay]), null)
+    t.assert.strictEqual(await response.text(), 'Hello from fastify-slow-down!')
+    t.assert.strictEqual(response.status, 200)
+    t.assert.strictEqual(response.headers.get([HEADERS.delay]), null)
   })
 
   test('if delayAfter option is 0', async t => {
@@ -43,9 +43,9 @@ describe('should not apply the delay header', () => {
     )
     const response = await internalFetch(port, '/')
 
-    t.assert.equal(await response.text(), 'Hello from fastify-slow-down!')
-    t.assert.equal(response.status, 200)
-    t.assert.equal(response.headers.get([HEADERS.delay]), null)
+    t.assert.strictEqual(await response.text(), 'Hello from fastify-slow-down!')
+    t.assert.strictEqual(response.status, 200)
+    t.assert.strictEqual(response.headers.get([HEADERS.delay]), null)
   })
 
   test('if timeWindow option is 0', async t => {
@@ -64,9 +64,9 @@ describe('should not apply the delay header', () => {
     )
     const response = await internalFetch(port, '/')
 
-    t.assert.equal(await response.text(), 'Hello from fastify-slow-down!')
-    t.assert.equal(response.status, 200)
-    t.assert.equal(response.headers.get([HEADERS.delay]), null)
+    t.assert.strictEqual(await response.text(), 'Hello from fastify-slow-down!')
+    t.assert.strictEqual(response.status, 200)
+    t.assert.strictEqual(response.headers.get([HEADERS.delay]), null)
   })
 
   test('if maxDelay option is 0', async t => {
@@ -85,9 +85,9 @@ describe('should not apply the delay header', () => {
     )
     const response = await internalFetch(port, '/')
 
-    t.assert.equal(await response.text(), 'Hello from fastify-slow-down!')
-    t.assert.equal(response.status, 200)
-    t.assert.equal(response.headers.get([HEADERS.delay]), null)
+    t.assert.strictEqual(await response.text(), 'Hello from fastify-slow-down!')
+    t.assert.strictEqual(response.status, 200)
+    t.assert.strictEqual(response.headers.get([HEADERS.delay]), null)
   })
 })
 
@@ -105,9 +105,9 @@ test('should not apply headers if the headers option is false', async t => {
   await slowDownAPI(DEFAULT_OPTIONS.delayAfter, () => internalFetch(port, '/'))
   const response = await internalFetch(port, '/')
 
-  t.assert.equal(response.headers.get([HEADERS.limit]), null)
-  t.assert.equal(response.headers.get([HEADERS.remaining]), null)
-  t.assert.equal(response.headers.get([HEADERS.delay]), null)
+  t.assert.strictEqual(response.headers.get([HEADERS.limit]), null)
+  t.assert.strictEqual(response.headers.get([HEADERS.remaining]), null)
+  t.assert.strictEqual(response.headers.get([HEADERS.delay]), null)
 })
 
 test('should not apply headers if the headers option is false and skipSuccessfulRequests is true', async t => {
@@ -125,9 +125,9 @@ test('should not apply headers if the headers option is false and skipSuccessful
   await slowDownAPI(DEFAULT_OPTIONS.delayAfter, () => internalFetch(port, '/'))
   const response = await internalFetch(port, '/')
 
-  t.assert.equal(response.headers.get([HEADERS.limit]), null)
-  t.assert.equal(response.headers.get([HEADERS.remaining]), null)
-  t.assert.equal(response.headers.get([HEADERS.delay]), null)
+  t.assert.strictEqual(response.headers.get([HEADERS.limit]), null)
+  t.assert.strictEqual(response.headers.get([HEADERS.remaining]), null)
+  t.assert.strictEqual(response.headers.get([HEADERS.delay]), null)
 })
 
 test('should not apply headers if the headers option is false and skipFailedRequests is true', async t => {
@@ -147,7 +147,7 @@ test('should not apply headers if the headers option is false and skipFailedRequ
   await slowDownAPI(DEFAULT_OPTIONS.delayAfter, () => internalFetch(port, '/'))
   const response = await internalFetch(port, '/')
 
-  t.assert.equal(response.headers.get([HEADERS.limit]), null)
-  t.assert.equal(response.headers.get([HEADERS.remaining]), null)
-  t.assert.equal(response.headers.get([HEADERS.delay]), null)
+  t.assert.strictEqual(response.headers.get([HEADERS.limit]), null)
+  t.assert.strictEqual(response.headers.get([HEADERS.remaining]), null)
+  t.assert.strictEqual(response.headers.get([HEADERS.delay]), null)
 })
